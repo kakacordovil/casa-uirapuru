@@ -29,7 +29,7 @@
     for (let i = 0; i < H.semanas * 7; i++) {
       const chave = chaveDia(new Date(Date.now() + i * 864e5));
       if (!H.dias.includes(new Date(chave + "T12:00Z").getUTCDay())) continue;
-      for (let m = H.inicio * 60; m < H.fim * 60; m += H.intervalo) {
+      for (let m = H.inicio * 60; m + (servico(d.servico)?.min ?? 30) <= H.fim * 60; m += H.intervalo) {
         const q = lisboa(chave, m);
         if (q - Date.now() > H.antecedenciaHoras * 36e5 && (i * 7 + m / 30) % 5) livres.push(q.toISOString());
       }
@@ -70,7 +70,7 @@
   for (const s of C.servicos) {
     const i = el("input", { type: "radio", name: "servico", value: s.id, id: "s-" + s.id });
     $("lista-servicos").append(el("label", { className: "servico", htmlFor: i.id }, i, el("span", { textContent: s.nome }),
-      el("small", { textContent: `${s.min} minutos, ${s.marcacao === "direta" ? "escolhes a hora" : "por mensagem"}` }), el("b", { textContent: valor(s) })));
+      el("small", { textContent: `${s.duracao ?? s.min + " minutos"}, ${s.marcacao === "direta" ? "escolhes a hora" : "por mensagem"}` }), el("b", { textContent: valor(s) })));
     $("c-sessao").append(el("option", { value: s.id, textContent: s.nome }));
     i.addEventListener("change", () => escolherServico(s.id));
   }

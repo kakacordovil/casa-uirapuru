@@ -31,8 +31,8 @@ assert.deepEqual(Object.fromEntries(casa.servicos.filter(s => s.marcacao === "di
 
 // Horas: segunda a sexta, 6h às 9h, também na mudança de hora
 for (const agora of ["2026-12-17T15:00Z", "2027-03-22T10:00Z", "2026-10-19T10:00Z"]) {
-  const l = g.calcularLivres(gs.DIRETAS.somatica, new Date(agora)); assert(l.length > 100);
-  for (const d of l) { const h = d.getHours() + d.getMinutes() / 60; assert(h >= 6 && h <= 8.5 && d.getDay() >= 1 && d.getDay() <= 5, String(d)); }
+  const l = g.calcularLivres(gs.DIRETAS.somatica, new Date(agora)); assert(l.length >= 90);
+  for (const d of l) { const h = d.getHours() + d.getMinutes() / 60; assert(h >= 6 && h + .75 <= 9 && d.getDay() >= 1 && d.getDay() <= 5, String(d)); }
 }
 const livres = post({ acao: "horarios", servico: "nao-meditadores" }).livres, hora = livres.at(-1);
 const m = { acao: "marcar", servico: "nao-meditadores", inicio: hora, nome: "Ana http://spam.com", email: "Ana@Exemplo.pt" };

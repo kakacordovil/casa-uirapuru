@@ -15,8 +15,8 @@ const CONFIG = {
   HORARIO: { dias: [1, 2, 3, 4, 5], inicio: 6, fim: 9, intervalo: 30, antecedenciaHoras: 12, semanas: 4 },
   // Só as sessões de marcação direta. Tem de coincidir com js/config.js.
   DIRETAS: {
-    'nao-meditadores': { nome: 'Meditação para não meditadores', min: 30, preco: 15 },
-    'somatica': { nome: 'Meditação somática', min: 30, preco: null }
+    'nao-meditadores': { nome: 'Meditação para não meditadores', min: 30, preco: 20 },
+    'somatica': { nome: 'Meditação somática', min: 45, preco: 35 }
   }
 };
 
