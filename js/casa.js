@@ -1,7 +1,7 @@
 {
   const C = window.CASA, $ = id => document.getElementById(id);
   const DEMO = !C.api && (window.CASA_DEMO || ["localhost", "127.0.0.1"].includes(location.hostname) || location.protocol === "file:");
-  const ABERTO = !!C.api || DEMO, TZ = "Europe/Lisbon";
+  const ABERTO = !!C.api || DEMO, MARCAR = DEMO || (ABERTO && (C.aberto || location.search === "?teste")), TZ = "Europe/Lisbon";
   const el = (tag, props = {}, ...filhos) => { const e = Object.assign(document.createElement(tag), props); e.append(...filhos); return e; };
   const fmt = (d, o, tz = TZ) => new Intl.DateTimeFormat("pt-PT", { timeZone: tz, ...o }).format(d);
   const hora = (d, tz) => fmt(d, { hour: "2-digit", minute: "2-digit" }, tz);
@@ -79,8 +79,8 @@
     $("s-" + id).checked = true; escolhido = dia = null; $("m-mensagem").textContent = "";
     $("form-marcar").hidden = false; $("marcado").hidden = true;
     $("passo-pedido").hidden = direta; $("ir-pedido").dataset.pedido = id;
-    $("passo-fechado").hidden = !direta || ABERTO; $("passo-hora").hidden = $("passo-dados").hidden = $("caixa-horas").hidden = true;
-    if (!direta || !ABERTO) return;
+    $("passo-fechado").hidden = !direta || MARCAR; $("passo-hora").hidden = $("passo-dados").hidden = $("caixa-horas").hidden = true;
+    if (!direta || !MARCAR) return;
     $("m-mensagem").textContent = "A ver as horas livres…";
     try {
       const r = await pedir({ acao: "horarios", servico: id }); if (n !== pedidoN) return;

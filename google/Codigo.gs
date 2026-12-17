@@ -4,6 +4,8 @@
  * O fuso horário do projeto tem de ser Europe/Lisbon (está no appsscript.json).
  */
 const CONFIG = {
+  // false: só o teu próprio email consegue marcar, para testes.
+  ABERTO: false,
   SITE: 'https://kakacordovil.github.io/casa-uirapuru/',
   CALENDARIO: 'primary',
   // Vazio: as mensagens vão para o email da conta que instala o script.
@@ -65,6 +67,7 @@ function calcularLivres(servico, agora) {
 function marcar(d) {
   const servico = servicoDireto(d.servico), email = lerEmail(d.email), nome = lerNome(d.nome), inicio = new Date(d.inicio);
   if (isNaN(inicio)) throw aviso('Escolhe uma hora.');
+  if (!CONFIG.ABERTO && email !== meuEmail().toLowerCase()) throw aviso('As marcações ainda não estão abertas.');
   limitar('marcar:' + email, 4, 21600); limitar('marcar:todos', 60, 21600);
 
   const cadeado = LockService.getScriptLock();

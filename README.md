@@ -35,6 +35,10 @@ Quando mudares `Codigo.gs`, cria uma nova versão da mesma implementação, para
 
 No GitHub: Settings, Pages, Deploy from a branch, `main`, `/ (root)`.
 
+## Abrir ou fechar as marcações
+
+Muda `aberto` em `js/config.js` e `ABERTO` em `Codigo.gs` (e cria uma nova versão da implementação). Fechadas, o formulário de contacto continua a funcionar e tu podes testar em `/?teste` com o teu próprio email.
+
 ## Mudar preços, sessões ou horário
 
 Edita `js/config.js` e, nas meditações, também `google/Codigo.gs`. Depois corre `node testes/testar.js`, que avisa se não coincidirem.

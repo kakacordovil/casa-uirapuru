@@ -26,6 +26,7 @@ const post = d => JSON.parse(g.doPost({ postData: { contents: JSON.stringify(d) 
 
 // Configuração igual nos dois lados
 const w = { window: {} }; vm.runInNewContext(ler("js/config.js"), w); const casa = JSON.parse(JSON.stringify(w.window.CASA)), gs = JSON.parse(JSON.stringify(g.CONFIG));
+assert.equal(casa.aberto, gs.ABERTO, "aberto diferente entre config.js e Codigo.gs");
 assert.deepEqual(casa.horario, gs.HORARIO, "horário diferente entre config.js e Codigo.gs");
 assert.deepEqual(Object.fromEntries(casa.servicos.filter(s => s.marcacao === "direta").map(({ id, nome, min, preco }) => [id, { nome, min, preco }])), gs.DIRETAS, "serviços diferentes entre config.js e Codigo.gs");
 
@@ -36,6 +37,7 @@ for (const agora of ["2026-12-17T15:00Z", "2027-03-22T10:00Z", "2026-10-19T10:00
 }
 const livres = post({ acao: "horarios", servico: "nao-meditadores" }).livres, hora = livres.at(-1);
 const m = { acao: "marcar", servico: "nao-meditadores", inicio: hora, nome: "Ana http://spam.com", email: "Ana@Exemplo.pt" };
+g.CONFIG.ABERTO = false; assert.match(post(m).erro, /abertas/); g.CONFIG.ABERTO = true;
 assert.equal(post(m).ok, true); assert.equal(eventos.length, 1);
 assert(!mails[0].texto.includes("http://spam"), "nome limpo");
 assert.equal(post({ ...m, email: "rui@exemplo.pt" }).ok, false, "não marca duas vezes a mesma hora");

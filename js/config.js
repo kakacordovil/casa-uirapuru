@@ -5,7 +5,11 @@ window.CASA = {
   // Endereço da aplicação Google Apps Script (termina em /exec). Ver README.
   api: "",
 
-  // Para onde enviar as pessoas enquanto `api` estiver vazio.
+  // Marcações abertas ao público? Muda também ABERTO em google/Codigo.gs.
+  // Fechadas, só tu podes testar: abre o site com ?teste no endereço e usa o teu email.
+  aberto: false,
+
+  // Para onde enviar as pessoas enquanto as marcações estiverem fechadas.
   alternativa: "https://kuralis.pt/pt/pro/kakacordovil",
 
   // marcacao "direta": a pessoa escolhe a hora. "pedido": combina-se por mensagem.
