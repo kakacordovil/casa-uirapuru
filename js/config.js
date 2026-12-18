@@ -3,7 +3,7 @@
    (o comando `node testes/testar.js` avisa se ficarem diferentes). */
 window.CASA = {
   // Endereço da aplicação Google Apps Script (termina em /exec). Ver README.
-  api: "",
+  api: "https://script.google.com/macros/s/AKfycbxiiYYe4wv6N2BSZ7MQmuWco9DJePb8oBQWTBWwXdTWDE223e0rn9hNMLbHOI7kC6sx/exec",
 
   // Marcações abertas ao público? Muda também ABERTO em google/Codigo.gs.
   // Fechadas, só tu podes testar: abre o site com ?teste no endereço e usa o teu email.
