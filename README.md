@@ -41,7 +41,7 @@ Muda `aberto` em `js/config.js` e `ABERTO` em `Codigo.gs` (e cria uma nova vers�
 
 ## Mudar preços, sessões ou horário
 
-Edita `js/config.js` e, nas meditações, também `google/Codigo.gs`. Depois corre `node testes/testar.js`, que avisa se não coincidirem.
+Edita `js/config.js` e, nas meditações, também `google/Codigo.gs`. Depois corre `node testes/testar.js`, que avisa se não coincidirem, e sobe o número `?v=` dos ficheiros em `index.html` para os visitantes receberem logo a versão nova.
 
 ## Créditos
 

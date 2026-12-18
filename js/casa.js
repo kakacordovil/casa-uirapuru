@@ -1,7 +1,7 @@
 {
   const C = window.CASA, $ = id => document.getElementById(id);
   const DEMO = !C.api && (window.CASA_DEMO || ["localhost", "127.0.0.1"].includes(location.hostname) || location.protocol === "file:");
-  const ABERTO = !!C.api || DEMO, MARCAR = DEMO || (ABERTO && (C.aberto || location.search === "?teste")), TZ = "Europe/Lisbon";
+  const ABERTO = !!C.api || DEMO, MARCAR = DEMO || (ABERTO && (C.aberto || new URLSearchParams(location.search).has("teste"))), TZ = "Europe/Lisbon";
   const el = (tag, props = {}, ...filhos) => { const e = Object.assign(document.createElement(tag), props); e.append(...filhos); return e; };
   const fmt = (d, o, tz = TZ) => new Intl.DateTimeFormat("pt-PT", { timeZone: tz, ...o }).format(d);
   const hora = (d, tz) => fmt(d, { hour: "2-digit", minute: "2-digit" }, tz);
