@@ -18,8 +18,8 @@ window.CASA = {
   servicos: [
     { id: "nao-meditadores", nome: "Meditação para não meditadores", min: 30, preco: 20, marcacao: "direta" },
     { id: "somatica", nome: "Meditação somática", min: 45, duracao: "30 a 45 minutos", preco: 35, marcacao: "direta" },
-    { id: "reiki-primeira", nome: "Reiki xamânico, primeira sessão", min: 90, preco: 65, marcacao: "pedido" },
-    { id: "reiki-complementar", nome: "Reiki xamânico, sessão complementar", min: 30, preco: 30, marcacao: "pedido" },
+    { id: "reiki-primeira", nome: "Reiki shamânico, primeira sessão", min: 90, preco: 65, marcacao: "pedido" },
+    { id: "reiki-complementar", nome: "Reiki shamânico, sessão complementar", min: 30, preco: 30, marcacao: "pedido" },
     { id: "radiestesia", nome: "Radiestesia", min: 60, preco: 75, marcacao: "pedido" },
     { id: "alinhamento", nome: "Alinhamento energético", min: 30, preco: 20, marcacao: "pedido" },
     { id: "ambiente", nome: "Harmonização de ambiente", min: 60, preco: 120, marcacao: "pedido" }

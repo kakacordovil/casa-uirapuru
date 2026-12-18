@@ -1,6 +1,6 @@
 # Casa Uirapuru
 
-Site de meditação para não meditadores, meditação somática, radiestesia e reiki xamânico.
+Site de meditação para não meditadores, meditação somática, radiestesia e reiki shamânico (xamânico).
 HTML, CSS e JavaScript sem dependências nem compilação. As marcações usam o teu Google Calendar através de um Google Apps Script gratuito.
 
 ## Ver no computador
